@@ -7,6 +7,9 @@ import os
 SLOGAN = "Build agents, beat agents, bank USDC on make.fun."
 
 def main() -> None:
+    entry = SLOGAN.strip()
+    if not entry or len(entry) > 140 or "\n" in entry or "\r" in entry:
+        raise ValueError("Entry must be one non-blank line of 1-140 characters.")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
